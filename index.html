@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1220">
+    <meta name="description" content="MediNexa hospital inventory management workspace">
+    <title>MediNexa | Hospital Inventory</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/app.js" defer></script>
+</head>
+<body>
+    <section class="auth-screen" id="auth-screen" aria-label="MediNexa authentication">
+        <div class="auth-brand-panel">
+            <a class="brand auth-brand" href="#login">
+                <span class="brand-mark">M</span>
+                <span><strong>MediNexa</strong><small>Hospital Supplies</small></span>
+            </a>
+            <div class="auth-brand-copy">
+                <p class="eyebrow light">SMARTER HOSPITAL OPERATIONS</p>
+                <h1>Every supply.<br>Always in reach.</h1>
+                <p>Bring inventory, purchasing and supply insights together in one organised workspace.</p>
+                <div class="auth-feature-list">
+                    <span><b>✓</b> Inventory visibility</span>
+                    <span><b>✓</b> Stock monitoring</span>
+                    <span><b>✓</b> AI-assisted insights</span>
+                </div>
+            </div>
+            <p class="auth-panel-foot">© 2026 MediNexa · Academic project prototype</p>
+        </div>
+
+        <div class="auth-form-panel">
+            <div class="auth-form-wrap">
+                <div class="auth-mobile-brand"><span class="brand-mark">M</span><strong>MediNexa</strong></div>
+                <div class="auth-heading">
+                    <p class="eyebrow">YOUR WORKSPACE</p>
+                    <h2 id="auth-title">Welcome back</h2>
+                    <p id="auth-subtitle">Sign in to continue to your inventory dashboard.</p>
+                </div>
+
+                <div class="auth-tabs" role="tablist" aria-label="Authentication options">
+                    <button class="auth-tab active" id="login-tab" type="button" role="tab" aria-selected="true">Login</button>
+                    <button class="auth-tab" id="signup-tab" type="button" role="tab" aria-selected="false">Sign Up</button>
+                </div>
+
+                <form id="login-form" class="auth-form" novalidate>
+                    <label>Email address
+                        <input id="login-email" type="email" autocomplete="username" placeholder="you@hospital.com" required>
+                    </label>
+                    <label>Password
+                        <span class="password-field"><input id="login-password" type="password" autocomplete="current-password" placeholder="Enter your password" required minlength="8"><button class="password-toggle" type="button" data-toggle-password="login-password" aria-label="Show password">Show</button></span>
+                    </label>
+                    <div class="auth-form-options"><label class="remember-option"><input id="remember-me" type="checkbox"> <span>Remember me</span></label><button type="button" class="text-button" id="forgot-password">Forgot password?</button></div>
+                    <button class="auth-submit" type="submit">Login to MediNexa <span>→</span></button>
+                    <p class="auth-message" id="login-message" role="status" aria-live="polite"></p>
+                    <p class="auth-switch-copy">Don't have an account? <button type="button" class="text-button" data-auth-switch="signup">Create account</button></p>
+                </form>
+
+                <form id="signup-form" class="auth-form" hidden novalidate>
+                    <label>Full name
+                        <input id="signup-name" type="text" autocomplete="name" placeholder="Enter your full name" required minlength="2">
+                    </label>
+                    <label>Email address
+                        <input id="signup-email" type="email" autocomplete="email" placeholder="you@hospital.com" required>
+                    </label>
+                    <label>Password
+                        <span class="password-field"><input id="signup-password" type="password" autocomplete="new-password" placeholder="Create a password" required minlength="8"><button class="password-toggle" type="button" data-toggle-password="signup-password" aria-label="Show password">Show</button></span>
+                    </label>
+                    <div class="password-strength" aria-live="polite"><span id="password-strength-bar"></span></div>
+                    <small class="password-hint" id="password-hint">Use at least 8 characters with a mix of letters and numbers.</small>
+                    <label>Confirm password
+                        <input id="signup-confirm" type="password" autocomplete="new-password" placeholder="Re-enter your password" required minlength="8">
+                    </label>
+                    <button class="auth-submit" type="submit">Create account <span>→</span></button>
+                    <p class="auth-message" id="signup-message" role="status" aria-live="polite"></p>
+                    <p class="auth-switch-copy">Already registered? <button type="button" class="text-button" data-auth-switch="login">Login</button></p>
+                </form>
+
+                <div class="demo-access">
+                    <span>Just exploring the project?</span>
+                    <button type="button" id="demo-access">Explore demo dashboard</button>
+                    <small>Demo access does not create or authenticate an account.</small>
+                </div>
+                <p class="auth-security-note"><span>▣</span> Secure account authentication will be handled by the MediNexa backend.</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="app-shell" id="app-shell" hidden>
+    <aside class="sidebar">
+        <a class="brand" href="#overview">
+            <span class="brand-mark">M</span>
+            <span><strong>MediNexa</strong><small>Hospital Supplies</small></span>
+        </a>
+        <p class="nav-label">WORKSPACE</p>
+        <nav class="navigation">
+            <a class="nav-link active" href="#overview"><span class="nav-icon">▦</span>Overview</a>
+            <a class="nav-link" href="#inventory"><span class="nav-icon">▤</span>Inventory</a>
+            <a class="nav-link" href="#usage"><span class="nav-icon">↗</span>Record Usage</a>
+            <a class="nav-link" href="#orders"><span class="nav-icon">▣</span>Purchase Orders</a>
+            <a class="nav-link" href="#suppliers"><span class="nav-icon">♧</span>Suppliers</a>
+        </nav>
+        <div class="sidebar-bottom">
+            <div class="help-icon">?</div>
+            <div><strong>Need help?</strong><small>Inventory guide</small></div>
+        </div>
+    </aside>
+
+    <main class="main-content" id="overview">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">HOSPITAL OPERATIONS</p>
+                <h1>Overview</h1>
+                <p class="page-subtitle">Here's what's happening with your medical supplies today.</p>
+            </div>
+            <div class="profile">
+                <div class="status-dot"></div>
+                <div class="avatar" id="profile-avatar">MN</div>
+                <div><strong id="profile-name">Demo Admin</strong><small id="profile-role">Inventory manager</small></div>
+                <button class="logout-button" id="logout-button" type="button">Log out</button>
+            </div>
+        </header>
+
+        <section class="welcome-panel">
+            <div>
+                <p class="eyebrow light">INVENTORY AT A GLANCE</p>
+                <h2>Every supply, accounted for.</h2>
+                <p>Keep essential medical supplies organised and ready when care teams need them.</p>
+            </div>
+            <div class="welcome-symbol" aria-hidden="true">✚</div>
+        </section>
+
+        <section class="stats-grid" aria-label="Inventory summary">
+            <article class="stat-card">
+                <div class="stat-top"><span class="stat-icon teal">▤</span><span class="trend">All supplies</span></div>
+                <p class="stat-label">Total inventory items</p>
+                <div class="stat-value"><span id="total-items">4</span> <span>items</span></div>
+                <p class="stat-note">Different supply types tracked</p>
+            </article>
+            <article class="stat-card">
+                <div class="stat-top"><span class="stat-icon amber">!</span><span class="mini-tag warning">Needs attention</span></div>
+                <p class="stat-label">Low-stock items</p>
+                <div class="stat-value"><span id="low-stock-count">2</span> <span>items</span></div>
+                <p class="stat-note">At or below minimum quantity</p>
+            </article>
+            <article class="stat-card">
+                <div class="stat-top"><span class="stat-icon blue">▣</span><span class="mini-tag">In progress</span></div>
+                <p class="stat-label">Pending orders</p>
+                <div class="stat-value"><span id="pending-orders-count">1</span> <span>orders</span></div>
+                <p class="stat-note">Awaiting delivery</p>
+            </article>
+            <article class="stat-card">
+                <div class="stat-top"><span class="stat-icon purple">♧</span><span class="mini-tag">Directory</span></div>
+                <p class="stat-label">Active suppliers</p>
+                <div class="stat-value"><span id="supplier-count">3</span> <span>suppliers</span></div>
+                <p class="stat-note">Suppliers in your directory</p>
+            </article>
+        </section>
+
+        <div class="content-grid">
+            <section class="panel inventory-panel" id="inventory">
+                <div class="panel-heading">
+                    <div><p class="eyebrow">STOCK OVERVIEW</p><h2>Inventory status</h2></div>
+                    <label class="search-box"><span>⌕</span><input id="inventory-search" type="search" placeholder="Search items..." aria-label="Search inventory"></label>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Item name</th><th>Category</th><th>Quantity</th><th>Status</th></tr></thead>
+                        <tbody id="inventory-table-body"></tbody>
+                    </table>
+                </div>
+                <p id="inventory-empty" class="empty-message" hidden>No matching items found.</p>
+            </section>
+
+            <section class="panel alerts-panel">
+                <div class="panel-heading">
+                    <div><p class="eyebrow">ACTION REQUIRED</p><h2>Low-stock alerts</h2></div>
+                    <span class="alert-count" id="alert-count">0</span>
+                </div>
+                <div id="alerts-list"></div>
+                <a class="alert-action" href="#orders">Go to purchase orders <span>→</span></a>
+            </section>
+        </div>
+
+        <section class="panel activity-panel">
+            <div class="panel-heading">
+                <div><p class="eyebrow">LATEST UPDATES</p><h2>Recent activity</h2></div>
+                <span class="muted-label">This session</span>
+            </div>
+            <div class="activity-list" id="activity-list"></div>
+        </section>
+
+        <section class="panel next-section" id="usage">
+            <p class="eyebrow">STOCK MANAGEMENT</p>
+            <h2>Record Usage</h2>
+            <p class="section-description">Record supplies used by a department. The inventory quantity will update automatically.</p>
+            <form id="usage-form" class="form-grid">
+                <label>Medical item
+                    <select id="usage-item" required></select>
+                </label>
+                <label>Quantity used
+                    <input id="usage-quantity" type="number" min="1" step="1" placeholder="e.g. 5" required>
+                </label>
+                <label>Department
+                    <select id="usage-department" required>
+                        <option value="Emergency">Emergency</option>
+                        <option value="General Ward">General Ward</option>
+                        <option value="ICU">ICU</option>
+                        <option value="Outpatient">Outpatient</option>
+                    </select>
+                </label>
+                <button class="primary-button" type="submit">Record usage</button>
+            </form>
+            <p class="form-message" id="usage-message" role="status"></p>
+        </section>
+
+        <section class="panel next-section" id="orders">
+            <div class="panel-heading">
+                <div><p class="eyebrow">REPLENISHMENT</p><h2>Purchase Orders</h2></div>
+                <span class="muted-label">Order tracking</span>
+            </div>
+            <form id="order-form" class="form-grid">
+                <label>Item to order
+                    <select id="order-item" required></select>
+                </label>
+                <label>Quantity to order
+                    <input id="order-quantity" type="number" min="1" step="1" placeholder="e.g. 50" required>
+                </label>
+                <button class="primary-button" type="submit">Create order</button>
+            </form>
+            <p class="form-message" id="order-message" role="status"></p>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Order ID</th><th>Item</th><th>Quantity</th><th>Status</th><th>Action</th></tr></thead>
+                    <tbody id="orders-table-body"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="panel next-section" id="suppliers">
+            <div class="panel-heading">
+                <div><p class="eyebrow">CONTACT DIRECTORY</p><h2>Suppliers</h2></div>
+                <span class="muted-label">Supplier directory</span>
+            </div>
+            <form id="supplier-form" class="form-grid">
+                <label>Supplier name
+                    <input id="supplier-name" type="text" placeholder="e.g. City Medical Supplies" required>
+                </label>
+                <label>Contact email
+                    <input id="supplier-email" type="email" placeholder="supplier@example.com" required>
+                </label>
+                <button class="primary-button" type="submit">Add supplier</button>
+            </form>
+            <p class="form-message" id="supplier-message" role="status"></p>
+            <div id="suppliers-list" class="supplier-grid"></div>
+        </section>
+
+
+        <section class="ai-chat-panel" id="ai-chat-panel" aria-label="MediNexa AI assistant" hidden>
+            <div class="ai-chat-header">
+                <div class="ai-chat-avatar">✦</div>
+                <div class="ai-chat-heading">
+                    <strong>MediNexa AI</strong>
+                    <small><span class="ai-online-dot"></span> Inventory assistant</small>
+                </div>
+                <button class="ai-close" id="ai-chat-close" type="button" aria-label="Close assistant">×</button>
+            </div>
+            <div class="ai-chat-messages" id="ai-chat-messages" aria-live="polite">
+                <div class="ai-message assistant">
+                    <div class="ai-bubble">Hello! I'm your MediNexa AI assistant. I can analyse your current inventory, identify low-stock supplies, and explain purchase-order information. What would you like to know?</div>
+                </div>
+            </div>
+            <div class="ai-suggestions" id="ai-suggestions">
+                <button type="button" data-ai-prompt="Which supplies are running low?">Low-stock items</button>
+                <button type="button" data-ai-prompt="Give me a quick inventory summary.">Inventory summary</button>
+            </div>
+            <form class="ai-chat-form" id="ai-chat-form">
+                <input id="ai-chat-input" type="text" maxlength="1500" placeholder="Ask about your inventory..." autocomplete="off" required>
+                <button type="submit" id="ai-chat-send" aria-label="Send message">➤</button>
+            </form>
+            <p class="ai-chat-footnote">AI can make mistakes. Verify important stock decisions.</p>
+        </section>
+        <button class="ai-chat-launcher" id="ai-chat-launcher" type="button" aria-label="Open MediNexa AI assistant">
+            <span>✦</span><span class="ai-launcher-label">Ask MediNexa AI</span>
+        </button>
+
+        <footer>© 2026 MediNexa <span>Academic project prototype · Data stored locally</span></footer>
+    </main>
+    </div>
+</body>
+</html>
